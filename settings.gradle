@@ -37,3 +37,4 @@ includeBuild 'build-logic'
 rootProject.name = 'aoc'
 
 include ':year2025'
+include ':year2026'

@@ -3,19 +3,34 @@ package com.bendb.aoc.buildlogic
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.plugins.jvm.JvmTestSuite
+import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.api.tasks.bundling.Zip
+import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.gradle.testing.base.TestingExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 
 class AocPlugin : Plugin<Project> {
     @Suppress("UnstableApiUsage")
     override fun apply(target: Project) {
         target.plugins.apply("java-library")
         target.plugins.apply("org.jetbrains.kotlin.jvm")
+
+        target.extensions.configure(JavaPluginExtension::class.java) {
+            it.toolchain.languageVersion.set(JavaLanguageVersion.of(27))
+        }
+        target.extensions.configure(KotlinJvmProjectExtension::class.java) {
+            it.compilerOptions.jvmTarget.set(JvmTarget.JVM_26)
+        }
+        target.tasks.withType(JavaCompile::class.java).configureEach {
+            it.options.release.set(26)
+        }
 
         val groupName = target.findProperty("GROUP")!!.toString()
         val versionName = target.findProperty("VERSION_NAME")!!.toString()
