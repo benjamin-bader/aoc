@@ -27,10 +27,9 @@ jobs:
 
       - name: Unpack inputs
         run: |
-          tree --du -h year2025
-          ./gradlew --scan :year2025:restoreResources
+          ./gradlew --scan restoreResources
         env:
           AOC_INPUT_PASSPHRASE: ${{ secrets.AOC_INPUT_PASSPHRASE }}
 
       - name: Build and Test
-        run: ./gradlew :year2025:check
+        run: ./gradlew check
